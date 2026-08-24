@@ -90,7 +90,7 @@ class DeltaCalibrate:
             for i in range(16):
                 degrees = 22.5 * i
                 angle = math.radians(degrees)
-                dist = radius * scatter[i]  
+                dist = radius * scatter[i]
                 x = dist * math.cos(angle)
                 y = dist * math.sin(angle)
                 points.append((x, y))

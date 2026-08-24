@@ -71,7 +71,10 @@ class GCodeButton:
             self.pressed_time = float(eventtime)
         # End FLSUN Changes
         try:
-            self.gcode.run_script(template.render())
+            commands = template.render()
+            if not commands.strip():
+                return
+            self.gcode.run_script(commands)
         except:
             logging.exception("Script running error")
 
